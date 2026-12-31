@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Happy New Year 2027</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;overflow:hidden;
+background:radial-gradient(circle,#343b83,#09091e);
+color:white;font-family:Arial;text-align:center;
+}
+.center{position:relative;z-index:5;padding:100px 12px}
+h1{font-size:clamp(35px,9vw,65px);color:#ffe36e;
+text-shadow:0 0 20px #ff55bc}
+h2{color:#ff9bd5}
+button{
+background:linear-gradient(90deg,#ffe36e,#ff80c8);
+color:#171333;border:0;border-radius:40px;
+padding:18px 55px;font-size:25px;font-weight:bold;
+}
+.balloon{
+position:fixed;bottom:-100px;z-index:2;font-size:45px;
+animation:rise linear forwards;
+}
+@keyframes rise{to{transform:translateY(-120vh) rotate(30deg)}}
+.confetti{
+position:fixed;top:-20px;z-index:3;
+animation:fall linear forwards;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(900deg)}
+}
+</style>
+</head>
+<body>
+
+<div class="center" id="start">
+<h1>🎁 SURPRISE 🎁</h1>
+<p>A special celebration is waiting for you!</p>
+<button onclick="openGift()">OPEN ✨</button>
+</div>
+
+<div class="center" id="wish" style="display:none">
+<h1>🎉 HAPPY NEW YEAR 2027 🎉</h1>
+<h2>VERY VERY BEST WISHES</h2>
+<h1>FROM MUHADMAD ❤️</h1>
+<p>May your year be full of happiness and success!</p>
+</div>
+
+<script>
+const colors=["#ff326b","#ffe34d","#31d9ff",
+"#a66bff","#42efaa","#ff8b32"];
+
+function openGift(){
+document.getElementById("start").style.display="none";
+document.getElementById("wish").style.display="block";
+
+for(let i=0;i<100;i++){
+setTimeout(()=>{
+let b=document.createElement("div");
+b.className="balloon";
+b.innerHTML=["🎈","🎈","🎉","🎊"][i%4];
+b.style.left=Math.random()*100+"vw";
+b.style.animationDuration=(4+Math.random()*5)+"s";
+document.body.appendChild(b);
+setTimeout(()=>b.remove(),10000);
+},i*45);
+}
+
+for(let i=0;i<180;i++){
+setTimeout(()=>{
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"vw";
+c.style.background=colors[Math.floor(Math.random()*colors.length)];
+c.style.animationDuration=(3+Math.random()*5)+"s";
+c.style.width=(5+Math.random()*9)+"px";
+c.style.height=(7+Math.random()*12)+"px";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),9000);
+},i*25);
+}
+
+try{
+const audio=new (window.AudioContext||window.webkitAudioContext)();
+function pop(){
+let osc=audio.createOscillator();
+let gain=audio.createGain();
+osc.type="sawtooth";
+osc.frequency.setValueAtTime(750+Math.random()*700,audio.currentTime);
+osc.frequency.exponentialRampToValueAtTime(90,audio.currentTime+.16);
+gain.gain.setValueAtTime(.12,audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.18);
+osc.connect(gain);
+gain.connect(audio.destination);
+osc.start();
+osc.stop(audio.currentTime+.19);
+}
+for(let i=0;i<18;i++)setTimeout(pop,i*230);
+}catch(e){}
+}
+</script>
+
+</body>
+</html>
